@@ -34,3 +34,4 @@ def tipo(resultado):
 resto = resto.copy()
 resto["tipo"] = resto["mi_resultado"].map(tipo)
 print(resto.groupby("tipo")["sigue_pronto"].agg(["mean", "count"]))
+

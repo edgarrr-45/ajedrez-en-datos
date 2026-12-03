@@ -56,3 +56,5 @@ blitz["tiempo"] = blitz["mi_resultado"] == "timeout"
 
 print(blitz.groupby(["anio", "franja"], observed=True)["corte"].agg(["mean", "count"]))
 print(blitz.groupby("franja", observed=True)[["abandono", "tiempo"]].mean())
+print(df["fecha"].max())
+print(len(df))

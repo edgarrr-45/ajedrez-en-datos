@@ -1,3 +1,4 @@
+import re
 import time
 
 import pandas as pd
@@ -27,6 +28,8 @@ REGLA = {
 
 
 def obtener_meses(usuario, headers):
+    if not re.fullmatch(r"[A-Za-z0-9_-]+", usuario):
+        raise ValueError("El usuario solo puede contener letras, números, guiones y guiones bajos.")
     url = f"https://api.chess.com/pub/player/{usuario}/games/archives"
     response = requests.get(url, headers=headers, timeout=30)
     response.raise_for_status()
